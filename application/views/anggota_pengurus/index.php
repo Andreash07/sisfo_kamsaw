@@ -104,6 +104,7 @@ $this->load->view('layout/header');
 									<th>Komisi</th>
 									<th>Tanggal Diusulkan</th>
 									<th>Status</th>
+									<th></th>
 								</tr>
 							</thead>
 							<tbody>
@@ -142,6 +143,18 @@ $this->load->view('layout/header');
 									<td><?=$value->pelayanan;?></td>
 									<td><?php if($value->diusulkan_tgl !='' && $value->diusulkan_tgl !='0000-00-00'){ echo date('d M Y', strtotime($value->diusulkan_tgl)); } ?></td>
 									<td><?=$sts;?></td>
+									<td class="text-center">
+										<a id="delet" href="<?= base_url().'Anggota_pengurus/delet/'.md5($value->id); ?>" class="confirm btn btn-danger" msg="Yakin ingin menghapus data ini (<?=$value->nama_lengkap;?> - <?=$value->pelayanan;?>)?"  style="padding: 2px 12px 2px 2px">
+
+											<span class="fa fa-trash" style="width:20%"></span>
+
+										</a>
+										<div class="divider"></div>
+										<select id="periode_lanjutan_<?=$value->id;?>" class="form-control" recid="<?=$value->id;?>" >
+											<option value="0">Baru</option>
+											<option value="1" <?php if($value->periode_lanjutan ==1){echo "selected";} ;?>>1 Periode</option>
+										</select>
+									</td>
 								</tr>
 								<?php
 									$i++;
@@ -160,3 +173,14 @@ $this->load->view('layout/header');
 $this->load->view('layout/footer');
 
 ?>
+
+<script>
+	$(document).on('change', '[id^=periode_lanjutan_]', function(e){
+		dataMap={}
+		dataMap['recid']=$(this).attr('recid');
+		dataMap['value']=$(this).val();
+		$.post('<?=base_url();?>Anggota_pengurus/update_periode_lanjutan', dataMap, function(data){
+
+		})
+	})
+</script>

@@ -120,67 +120,70 @@ $this->load->view('layout/header');
 	              							foreach ($data[$value] as $key1 => $value1) {
 	              								// code...
 	              								switch ($value1->status) {
-													case '-1':
-														// code...
-														$sts="<label class='label label-default'>Usulan</label>";
-														break;
-													case '0':
-														// code...
-														$sts="<label class='label label-warning'>Proses Pendekatan</label>";
-														break;
-													case '1':
-														// code...
-														$sts="<label class='label label-success'>Bersedia</label>";
-														break;
-													case '2':
-														// code...
-														$sts="<label class='label label-danger'>Tidak Bersedia</label>";
-														break;
-													
-													default:
-														// code...
-														$sts="-";
-														break;
-												}
+																	case '-1':
+																		// code...
+																		$sts="<label class='label label-default'>Usulan</label>";
+																		break;
+																	case '0':
+																		// code...
+																		$sts="<label class='label label-warning'>Proses Pendekatan</label>";
+																		break;
+																	case '1':
+																		// code...
+																		$sts="<label class='label label-success'>Bersedia</label>";
+																		break;
+																	case '2':
+																		// code...
+																		$sts="<label class='label label-danger'>Tidak Bersedia</label>";
+																		break;
+																	
+																	default:
+																		// code...
+																		$sts="-";
+																		break;
+																}
 
-												$lbl_offer_perorang="";
-												if(isset($offer_perorang[$value1->anggota_jemaat_id]) && count($offer_perorang[$value1->anggota_jemaat_id])>0 ){
-													foreach ($offer_perorang[$value1->anggota_jemaat_id] as $key2 => $value2) {
-														// code...
-														switch ($value2->status) {
-															case '-1':
-																// code...
-																$lbl_offer_perorang.='<label class="label label-default">'.$value2->pelayanan.'</label>&nbsp;';
-																break;
-															case '0':
-																// code...
-																$lbl_offer_perorang.='<label class="label label-warning">'.$value2->pelayanan.'</label>&nbsp;';
-																break;
-															case '1':
-																// code...
-																$lbl_offer_perorang.='<label class="label label-success">'.$value2->pelayanan.'</label>&nbsp;';
-																break;
-															case '2':
-																// code...
-																$lbl_offer_perorang.='<label class="label label-danger">'.$value2->pelayanan.'</label>&nbsp;';
-																break;
-															
-															default:
-																// code...
-																$lbl_offer_perorang.='<label class="label label-default">Tidak diketahui</label>&nbsp;';
-																break;
-														}
+																$lbl_offer_perorang="";
+																if(isset($offer_perorang[$value1->anggota_jemaat_id]) && count($offer_perorang[$value1->anggota_jemaat_id])>0 ){
+																	foreach ($offer_perorang[$value1->anggota_jemaat_id] as $key2 => $value2) {
+																		// code...
+																		switch ($value2->status) {
+																			case '-1':
+																				// code...
+																				$lbl_offer_perorang.='<label class="label label-default">'.$value2->pelayanan.'</label>&nbsp;';
+																				break;
+																			case '0':
+																				// code...
+																				$lbl_offer_perorang.='<label class="label label-warning">'.$value2->pelayanan.'</label>&nbsp;';
+																				break;
+																			case '1':
+																				// code...
+																				$lbl_offer_perorang.='<label class="label label-success">'.$value2->pelayanan.'</label>&nbsp;';
+																				break;
+																			case '2':
+																				// code...
+																				$lbl_offer_perorang.='<label class="label label-danger">'.$value2->pelayanan.'</label>&nbsp;';
+																				break;
+																			
+																			default:
+																				// code...
+																				$lbl_offer_perorang.='<label class="label label-default">Tidak diketahui</label>&nbsp;';
+																				break;
+																		}
+																		if(($key2+1)%2 == 0){
+																			$lbl_offer_perorang.="<br>";
+																		}
+																	}
+																}
 
-														if(($key2+1)%2 == 0){
-															$lbl_offer_perorang.="<br>";
-														}
-
-													}
-												}
+																$lbl_periode_lanjut_perorang="";
+																if($value1->periode_lanjutan == 1){
+																	$lbl_periode_lanjut_perorang='&nbsp;<label class="label label-success">1 Periode</label>';
+																}
 	              					?>
 	              								<tr>
 	              									<td class="text-center"><?=$key1+1;?></td>
-	              									<td><?=$value1->nama_lengkap;?> (Ter. <?=$value1->wilayah;?>)<br><?=$lbl_offer_perorang;?></td>
+	              									<td><?=$value1->nama_lengkap;?> (Ter. <?=$value1->wilayah;?>)<?=$lbl_periode_lanjut_perorang;?><br><?=$lbl_offer_perorang;?></td>
 	              									<td class="text-center"><?php if($value1->diusulkan_tgl !='' && $value1->diusulkan_tgl !='0000-00-00'){ echo date('d M Y', strtotime($value1->diusulkan_tgl)); } ?></td>
 	              									<td class="text-center">
 	              										<?php 

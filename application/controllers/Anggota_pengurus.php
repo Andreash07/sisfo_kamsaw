@@ -203,7 +203,7 @@ class Anggota_pengurus extends CI_Controller {
     			join anggota_jemaat C on C.id = A.anggota_jemaat_id
     			join wilayah D on D.id = C.kwg_wil
     		where A.id>0 ".$where."
-    		order by A.id, A.prioritas, B.id, A.pelayanan, A.jabatan, A.id ";
+    		order by A.periode_lanjutan DESC, A.id, A.prioritas, B.id, A.pelayanan, A.jabatan, A.id ";
     	#die(nl2br($s));
     	$data['data']=array();
     	$qall=$this->m_model->selectcustom($s);
@@ -220,7 +220,7 @@ class Anggota_pengurus extends CI_Controller {
     			join periode_pelayanan B on B.id = A.periode_pelayanan
     			join anggota_jemaat C on C.id = A.anggota_jemaat_id
     		where A.id>0
-    		order by A.id, A.prioritas, B.id, A.pelayanan, A.jabatan, A.id ";
+    		order by A.periode_lanjutan DESC, A.id, A.prioritas, B.id, A.pelayanan, A.jabatan, A.id ";
     	#die(nl2br($s));
     	$qall=$this->m_model->selectcustom($sall);
 
@@ -319,6 +319,35 @@ class Anggota_pengurus extends CI_Controller {
     	$this->load->view('anggota_pengurus/modal_note_anggota', $data);
     }
 
+    public function delet($token=null){
+        $data=array();
+        $refer=base_url()."Anggota_pengurus/";
+        if(isset($_SERVER['HTTP_REFERER']) && $_SERVER['HTTP_REFERER'] != NULL && $_SERVER['HTTP_REFERER'] != FALSE){
+            $refer=$_SERVER['HTTP_REFERER'];
+        }
+        if($token==null){
+            header("Refresh: 2; url=".$refer);
+
+            echo "Access Denied!";
+            exit();
+        }
+        $d="delete from anggota_pengurus_pelayanan where md5(md5(id)) = md5('".$token."');";
+        $qd=$this->m_model->querycustom($d);
+        if($qd){
+            header("Refresh: 2; url=".$refer);
+
+            echo "Menghapus data berhasil, Tunggu halaman akan dialihkan!";
+            exit();
+        }else{
+            header("Refresh: 2; url=".$refer);
+
+            echo "Menghapus data Gagal, Tunggu halaman akan dialihkan!";
+            exit();
+        }
+
+
+    }
+
     public function summary_perpelayanan(){
     	$data=array();
     	$data['pelayanan']=$this->pelayanan;
@@ -341,6 +370,24 @@ class Anggota_pengurus extends CI_Controller {
     		$data['anggota_perpelayanan'][$value->periode_pelayanan][$value->pelayanan]=$value;
     	}
     	$this->load->view('anggota_pengurus/summary_perpelayanan', $data);
+
+    }
+
+    public function update_periode_lanjutan(){
+        $data=array();
+        $param=array();
+        $param['periode_lanjutan']=$this->input->post('value');
+        $recid=$this->input->post('recid');
+
+        $u=$this->m_model->updateas('id', $recid, $param, 'anggota_pengurus_pelayanan');
+        if($u){
+            $data['sts']=1;
+            $data['error']=FALSE;
+        }
+        else{
+            $data['sts']=0;
+            $data['error']=TRUE;
+        }
 
     }
 }
