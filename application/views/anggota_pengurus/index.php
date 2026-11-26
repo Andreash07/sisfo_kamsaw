@@ -153,6 +153,7 @@ $this->load->view('layout/header');
 										<select id="periode_lanjutan_<?=$value->id;?>" class="form-control" recid="<?=$value->id;?>" >
 											<option value="0">Baru</option>
 											<option value="1" <?php if($value->periode_lanjutan ==1){echo "selected";} ;?>>1 Periode</option>
+											<option value="3" <?php if($value->periode_lanjutan ==3){echo "selected";} ;?>>1 Periode (Tidak Penuh)</option>
 										</select>
 									</td>
 								</tr>

@@ -180,6 +180,9 @@ $this->load->view('layout/header');
 																if($value1->periode_lanjutan == 1){
 																	$lbl_periode_lanjut_perorang='&nbsp;<label class="label label-success">1 Periode</label>';
 																}
+																else if($value1->periode_lanjutan == 3){
+																	$lbl_periode_lanjut_perorang='&nbsp;<label class="label label-info">1 Periode (Tidak Penuh)</label>';
+																}
 	              					?>
 	              								<tr>
 	              									<td class="text-center"><?=$key1+1;?></td>
