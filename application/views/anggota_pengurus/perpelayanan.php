@@ -276,7 +276,7 @@ $this->load->view('layout/footer');
 			if(json.sts==1){
 				//window.location.reload();
 				url = new URL(window.location.href);
-			  	window.location.href = url;
+			  //	window.location.href = url;
 			}
 		})
 

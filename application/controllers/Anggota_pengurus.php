@@ -32,7 +32,8 @@ class Anggota_pengurus extends CI_Controller {
         }
 
         $this->pelayanan=array('KPA',
-								'KOREM',
+								'KTR',
+                                'KOREM',
 								'KOPEM',
 								'KKM',
 								'KOMPRI',
@@ -156,7 +157,13 @@ class Anggota_pengurus extends CI_Controller {
     	$data=array();
     	$data['pelayanan']=$this->pelayanan;
     	$data['periode_pelayanan']=$this->m_model->selectas('status', '1', 'periode_pelayanan', 'id', 'DESC');
-    	$cur_periode=0;
+    	$cur_pelayanan="";
+        if($this->input->get('pelayanan')!=''){
+            $cur_pelayanan=$this->input->get('pelayanan');
+        }
+        $data['cur_pelayanan']=$cur_pelayanan;
+
+        $cur_periode=0;
     	if($this->input->get('periode')!='0'){
     		$cur_periode=$this->input->get('periode');
     	}
@@ -170,9 +177,19 @@ class Anggota_pengurus extends CI_Controller {
     	$data['cur_periode']=$cur_periode;
 
     	$where="";
+        if(!isset($this->session->userdata('userdata')->id) && !$this->input->get('filter') ){
+            //$this->input->get('filter')='8';
+            $where=" && A.status=0";
+        }
+
     	if($cur_periode!=0){
     		$where.=" && A.periode_pelayanan='".$cur_periode."'";
     	}
+
+        if($cur_pelayanan!=''){
+            $where.=" && A.pelayanan='".$cur_pelayanan."'";
+        }
+
 
     	if($this->input->get('filter')=='1' ){
     		$where.=" && A.anggota_jemaat_id in (select anggota_jemaat_id from anggota_pengurus_pelayanan where periode_pelayanan='".$cur_periode."' group by anggota_jemaat_id having COUNT(anggota_jemaat_id)=1)";
@@ -192,6 +209,9 @@ class Anggota_pengurus extends CI_Controller {
     	}else if($this->input->get('filter')=='7' ){
     		$where.=" && A.pelayanan in (select pelayanan from anggota_pengurus_pelayanan where periode_pelayanan='".$cur_periode."' && status=1 && pelayanan not in (select pelayanan from anggota_pengurus_pelayanan where periode_pelayanan='".$cur_periode."' && status in (-1,0,2) )) ";
     	}
+        else if($this->input->get('filter')=='8' ){
+            $where.=" && A.status=0";
+        }
 
         if($this->input->get('kwg_nama')){
             $where.=" && lower(C.nama_lengkap) like '%".clearText($this->input->get('kwg_nama'))."%'";

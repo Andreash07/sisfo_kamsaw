@@ -3,6 +3,26 @@
 $this->load->view('layout/header');
 
 ?>
+
+<style>
+	.card-container {
+    column-count: 2;
+    column-gap: 15px;
+}
+
+.card-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 15px;
+    break-inside: avoid;
+}
+
+@media (max-width: 767px) {
+    .card-container {
+        column-count: 1;
+    }
+}
+</style>
 <!-- page content -->
 
 <div class="right_col" role="main">
@@ -19,6 +39,28 @@ $this->load->view('layout/header');
 							</label>
 							<div class="col-md-6 col-sm-6 col-xs-12">
 							  <input type="text" id="kwg_nama" name="kwg_nama" class="form-control col-md-7 col-xs-12" placeholder="Search Nama Anggota Pengurus" value="<?=$this->input->get('kwg_nama');?>">
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="control-label col-md-3 col-sm-3 col-xs-12">
+								Pelayanan
+							</label>
+							<div class="col-md-6 col-sm-6 col-xs-12">
+							  <select class="form-control" name="pelayanan" id="pelayanan">
+			  					<option value="">Pilih</option>
+							  	<?php
+							  		foreach ($pelayanan as $key => $pel) {
+							  			# code...
+							  			$selected="";
+								  		if($cur_pelayanan == $pel){
+							  				$selected="selected";
+								  		}
+					  			?>
+					  					<option value="<?=$pel;?>" <?=$selected;?>><?=$pel;?></option>
+					  			<?php
+							  		}
+							  	?>
+							  </select>
 							</div>
 						</div>
 						<div class="form-group">
@@ -49,6 +91,7 @@ $this->load->view('layout/header');
 							</label>
 							<div class="col-md-6 col-sm-6 col-xs-12">
 							  <select class="form-control" name="filter" id="filter">
+			  					<option value="8" <?php if($this->input->get('filter') == '8'){ echo "selected";} ?>>Pendekatan</option>
 			  					<option value="">Semua</option>
 			  					<option value="1" <?php if($this->input->get('filter') == '1'){ echo "selected";} ?>>1 orang diusulkan 1 Komisi</option>
 			  					<option value="2" <?php if($this->input->get('filter') == '2'){ echo "selected";} ?>>1 orang diusulkan >1 Komisi</option>
@@ -86,7 +129,7 @@ $this->load->view('layout/header');
 		<div class="divider"></div>
 		<div class="clearfix"></div>
 
-		<div class="col-xs-12">
+		<div class="col-xs-12 card-container">
 			<?php 
 			$ipel=0;
 			foreach ($pelayanan as $key => $value) {
@@ -103,7 +146,9 @@ $this->load->view('layout/header');
 					$num=count($data[$value]);
 				}
 			?>
-				<div class="col-md-6 col-sm-6 col-xs-12">
+				<!--<div class="col-md-6 col-sm-6 col-xs-12">-->
+
+    					<div class="card-item">
 		            <div class="x_panel">
 		              <div class="x_title">
 		                <h2><?=$value;?> (<?=$num;?> usulan)</h2>
@@ -182,13 +227,20 @@ $this->load->view('layout/header');
 
 													}
 												}
+												$lbl_periode_lanjut_perorang="";
+												if($value1->periode_lanjutan == 1){
+													$lbl_periode_lanjut_perorang='&nbsp;<label class="label label-success">1 Periode</label>';
+												}
+												else if($value1->periode_lanjutan == 3){
+													$lbl_periode_lanjut_perorang='&nbsp;<label class="label label-info">1 Periode (Tidak Penuh)</label>';
+												}
 	              					?>
 	              								<tr>
 	              									<td class="text-center"><?=$key1+1;?></td>
-	              									<td><?=$value1->nama_lengkap;?> (Ter. <?=$value1->wilayah;?>)<br><?=$lbl_offer_perorang;?></td>
+	              									<td><?=$value1->nama_lengkap;?> (Ter. <?=$value1->wilayah;?>)<?=$lbl_periode_lanjut_perorang;?><br><?=$lbl_offer_perorang;?></td>
 	              									<td class="text-center"><?php if($value1->diusulkan_tgl !='' && $value1->diusulkan_tgl !='0000-00-00'){ echo date('d M Y', strtotime($value1->diusulkan_tgl)); } ?></td>
 	              									<td class="text-center">
-	              										-
+	              										<?=$sts;?>
               										</td>
 	              								</tr>
 	              					<?php 
