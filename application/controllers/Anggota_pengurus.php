@@ -217,6 +217,10 @@ class Anggota_pengurus extends CI_Controller {
             $where.=" && lower(C.nama_lengkap) like '%".clearText($this->input->get('kwg_nama'))."%'";
         }
 
+        if($this->input->get('status') || $this->input->get('status')=='0'){
+            $where.=" && A.status ='".clearText($this->input->get('status'))."'";
+        }
+
     	$s="select A.*, C.nama_lengkap,  B.name as periode, D.wilayah
     			from anggota_pengurus_pelayanan A 
     			join periode_pelayanan B on B.id = A.periode_pelayanan

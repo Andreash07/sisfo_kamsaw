@@ -103,17 +103,17 @@ $this->load->view('layout/header');
 							  </select>
 							</div>
 						</div>
-						<div class="form-group" style="display: none;">
+						<div class="form-group" style="indisplay: none;">
 							<label class="control-label col-md-3 col-sm-3 col-xs-12">
 								Status
 							</label>
 							<div class="col-md-6 col-sm-6 col-xs-12">
 							  	<select class="form-control" name="status" id="status">
 				  					<option value="" >Semua</option>
-				  					<option value="-1" <?php if($this->input->get('status') == -1){ echo "selected";} ?> >Usulan</option>
-				  					<option value="0" <?php if($this->input->get('status') == 0){ echo "selected";} ?> >Pendekatan</option>
-				  					<option value="1" <?php if($this->input->get('status') == 1){ echo "selected";} ?> >Bersedia</option>
-				  					<option value="2" <?php if($this->input->get('status') == 2){ echo "selected";} ?> >Tidak Bersedia</option>
+				  					<option value="-1" <?php if($this->input->get('status') == '-1'){ echo "selected";} ?> >Usulan</option>
+				  					<option value="0" <?php if($this->input->get('status') == '0'){ echo "selected";} ?> >Pendekatan</option>
+				  					<option value="1" <?php if($this->input->get('status') == '1'){ echo "selected";} ?> >Bersedia</option>
+				  					<option value="2" <?php if($this->input->get('status') == '2'){ echo "selected";} ?> >Tidak Bersedia</option>
 							  	</select>
 							</div>
 						</div>
@@ -134,7 +134,7 @@ $this->load->view('layout/header');
 			$ipel=0;
 			foreach ($pelayanan as $key => $value) {
 				// code...
-				if($this->input->get('filter')!='' || $this->input->get('kwg_nama')!=''){
+				if($this->input->get('filter')!='' || $this->input->get('kwg_nama')!='' || $this->input->get('pelayanan')!=''){
 					//kalau ada filter gini, komisi yg tidak belum ada samasekali, di lewati saja
 					if(!isset($data[$value]) || count($data[$value]) ==0 ){
 						continue;

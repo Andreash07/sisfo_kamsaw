@@ -3,6 +3,25 @@
 $this->load->view('layout/header');
 
 ?>
+<style>
+	.card-container {
+    column-count: 2;
+    column-gap: 15px;
+}
+
+.card-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 15px;
+    break-inside: avoid;
+}
+
+@media (max-width: 767px) {
+    .card-container {
+        column-count: 1;
+    }
+}
+</style>
 <!-- page content -->
 
 <div class="right_col" role="main">
@@ -45,6 +64,28 @@ $this->load->view('layout/header');
 						</div>
 						<div class="form-group">
 							<label class="control-label col-md-3 col-sm-3 col-xs-12">
+								Pelayanan
+							</label>
+							<div class="col-md-6 col-sm-6 col-xs-12">
+							  <select class="form-control" name="pelayanan" id="pelayanan">
+			  					<option value="">Pilih</option>
+							  	<?php
+							  		foreach ($pelayanan as $key => $pel) {
+							  			# code...
+							  			$selected="";
+								  		if($cur_pelayanan == $pel){
+							  				$selected="selected";
+								  		}
+					  			?>
+					  					<option value="<?=$pel;?>" <?=$selected;?>><?=$pel;?></option>
+					  			<?php
+							  		}
+							  	?>
+							  </select>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="control-label col-md-3 col-sm-3 col-xs-12">
 								Kriteria
 							</label>
 							<div class="col-md-6 col-sm-6 col-xs-12">
@@ -60,17 +101,17 @@ $this->load->view('layout/header');
 							  </select>
 							</div>
 						</div>
-						<div class="form-group" style="display: none;">
+						<div class="form-group" style="indisplay: none;">
 							<label class="control-label col-md-3 col-sm-3 col-xs-12">
 								Status
 							</label>
 							<div class="col-md-6 col-sm-6 col-xs-12">
 							  	<select class="form-control" name="status" id="status">
-				  					<option value="" >Semua</option>
-				  					<option value="-1" <?php if($this->input->get('status') == -1){ echo "selected";} ?> >Usulan</option>
-				  					<option value="0" <?php if($this->input->get('status') == 0){ echo "selected";} ?> >Pendekatan</option>
-				  					<option value="1" <?php if($this->input->get('status') == 1){ echo "selected";} ?> >Bersedia</option>
-				  					<option value="2" <?php if($this->input->get('status') == 2){ echo "selected";} ?> >Tidak Bersedia</option>
+				  					<option value="" <?php if($this->input->get('status') == ''){ echo "selected";} ?> >Semua</option>
+				  					<option value="-1" <?php if($this->input->get('status') == '-1'){ echo "selected";} ?> >Usulan</option>
+				  					<option value="0" <?php if($this->input->get('status') == '0'){ echo "selected";} ?> >Pendekatan</option>
+				  					<option value="1" <?php if($this->input->get('status') == '1'){ echo "selected";} ?> >Bersedia</option>
+				  					<option value="2" <?php if($this->input->get('status') == '2'){ echo "selected";} ?> >Tidak Bersedia</option>
 							  	</select>
 							</div>
 						</div>
@@ -86,19 +127,20 @@ $this->load->view('layout/header');
 		<div class="divider"></div>
 		<div class="clearfix"></div>
 
-		<div class="col-xs-12">
+		<div class="col-xs-12 card-container">
 			<?php 
 			$ipel=0;
 			foreach ($pelayanan as $key => $value) {
 				// code...
-				if($this->input->get('filter')!='' || $this->input->get('kwg_nama')!=''){
+				if($this->input->get('filter')!='' || $this->input->get('kwg_nama')!='' || $this->input->get('pelayanan')!=''){
 					//kalau ada filter gini, komisi yg tidak belum ada samasekali, di lewati saja
 					if(!isset($data[$value]) || count($data[$value]) ==0 ){
 						continue;
 					}
 				}
 			?>
-				<div class="col-md-6 col-sm-6 col-xs-12">
+				<!--<div class="col-md-6 col-sm-6 col-xs-12">-->
+				<div class="card-item">
 		            <div class="x_panel">
 		              <div class="x_title">
 		                <h2><?=$value;?></h2>
